@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #fffcf5;
+    color: #292524;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #fffcf5;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(254, 240, 138, 0.45), transparent 65%),
+      radial-gradient(ellipse 65% 45% at 88% -5%, rgba(186, 230, 253, 0.42), transparent 65%),
+      radial-gradient(ellipse 70% 45% at 50% 105%, rgba(254, 215, 170, 0.32), transparent 65%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes sunPulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-2deg);
+  }
+  50% {
+    transform: scale(1.06) rotate(2deg);
+  }
+}
+
+@keyframes sparklePop {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(1) rotate(var(--rot));
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 4.2s ease-in-out infinite;
+}
+
+.animate-sun-pulse {
+  animation: sunPulse 3.6s ease-in-out infinite;
+}
+
+.animate-flame {
+  animation: flameFlicker 2.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-sparkle-particle {
+  animation: sparklePop 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-float,
+  .animate-sun-pulse,
+  .animate-flame,
+  .animate-sparkle-particle {
+    animation: none !important;
+  }
+}

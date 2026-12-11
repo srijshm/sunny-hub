@@ -1,0 +1,6 @@
+{
+  "name": "Sunny Mind",
+  "description": "A cheerful daily happiness companion with 4 mindful activity sets, live 0–100 score ring, stars, box breathing, streak tracking, and a daily motivational quote.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
