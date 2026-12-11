@@ -22,6 +22,8 @@ import { ActivitySetCard } from './components/ActivitySetCard';
 import { DailySurpriseCard } from './components/DailySurpriseCard';
 import { StreakHistoryCard } from './components/StreakHistoryCard';
 import { EditActivitiesModal } from './components/EditActivitiesModal';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 function archiveDayIfNeeded(state: HappinessState, currentDateKey: string): HappinessState {
   if (state.todayDate === currentDateKey) {
@@ -314,14 +316,18 @@ export default function App() {
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setIsEditOpen(true)}
-          className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-2xl bg-white/85 border border-stone-200/90 text-sm font-semibold text-stone-700 hover:bg-white hover:text-stone-950 hover:border-amber-300 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
-        >
-          <PencilLine className="w-4 h-4 text-amber-600" />
-          <span>Edit activities</span>
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          <PWAInstallButton />
+          <button
+            type="button"
+            onClick={() => setIsEditOpen(true)}
+            className="inline-flex items-center gap-2 min-h-[44px] px-3.5 sm:px-4 py-2 rounded-2xl bg-white/85 border border-stone-200/90 text-sm font-semibold text-stone-700 hover:bg-white hover:text-stone-950 hover:border-amber-300 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+          >
+            <PencilLine className="w-4 h-4 text-amber-600 shrink-0" />
+            <span className="hidden sm:inline">Edit activities</span>
+            <span className="sm:hidden">Edit</span>
+          </button>
+        </div>
       </header>
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 space-y-6 sm:space-y-8">
@@ -485,6 +491,9 @@ export default function App() {
           )}
         </div>
       )}
+
+      {/* Offline Mode Indicator */}
+      <OfflineIndicator />
 
       {/* Edit Name & Activity Names Modal */}
       <EditActivitiesModal
